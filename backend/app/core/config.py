@@ -2,9 +2,15 @@ import os
 from datetime import timedelta
 
 
+# Local-dev default built from POSTGRES_* env vars (see .env.example).
+# Set DATABASE_URL or POSTGRES_PASSWORD in .env for anything real.
 DATABASE_URL: str = os.getenv(
     "DATABASE_URL",
-    "postgresql+psycopg2://fl_user:fl_password@db:5432/fl_platform",
+    "postgresql+psycopg2://{}:{}@db:5432/{}".format(
+        os.getenv("POSTGRES_USER", "fl_user"),
+        os.getenv("POSTGRES_PASSWORD", "changeme"),
+        os.getenv("POSTGRES_DB", "fl_platform"),
+    ),
 )
 
 # JWT Settings

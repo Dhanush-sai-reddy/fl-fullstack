@@ -7,10 +7,11 @@ Example usage:
     ```python
     from fl_client import FLClient
     
-    # Initialize client with your API token
+    # Initialize client with your API token (get it from the platform UI,
+    # or pass os.environ["FL_API_TOKEN"] -- never hardcode a real token)
     client = FLClient(
         api_base_url="http://localhost:8000",
-        api_token="your-api-token-here"
+        api_token="<your-api-token>"
     )
     
     # Get current round for a project

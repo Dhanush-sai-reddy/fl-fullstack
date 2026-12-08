@@ -65,6 +65,7 @@ The cloud doesn't just aggregate blindly — it measures how fast each client tr
 ```bash
 git clone https://github.com/Dhanush-sai-reddy/fl-fullstack.git
 cd fl-fullstack
+cp .env.example .env   # set POSTGRES_PASSWORD in .env before starting
 docker-compose up --build
 ```
 

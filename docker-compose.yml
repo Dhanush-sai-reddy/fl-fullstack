@@ -5,9 +5,9 @@ services:
     image: postgres:15
     restart: always
     environment:
-      POSTGRES_USER: fl_user
-      POSTGRES_PASSWORD: fl_password
-      POSTGRES_DB: fl_platform
+      POSTGRES_USER: ${POSTGRES_USER:-fl_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: ${POSTGRES_DB:-fl_platform}
     ports:
       - "5432:5432"
     volumes:
@@ -17,7 +17,7 @@ services:
     build: ./backend
     restart: always
     environment:
-      DATABASE_URL: postgresql+psycopg2://fl_user:fl_password@db:5432/fl_platform
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-fl_user}:${POSTGRES_PASSWORD:-changeme}@db:5432/${POSTGRES_DB:-fl_platform}
       BACKEND_HOST: 0.0.0.0
       BACKEND_PORT: 8000
     depends_on:
